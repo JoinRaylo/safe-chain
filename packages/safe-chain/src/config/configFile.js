@@ -13,6 +13,7 @@ import { getEcoSystem } from "./settings.js";
  * @property {unknown | string} malwareListBaseUrl
  * @property {unknown | SafeChainRegistryConfiguration} npm
  * @property {unknown | SafeChainRegistryConfiguration} pip
+ * @property {unknown | SafeChainRegistryConfiguration} rubygems
  *
  * @typedef {Object} SafeChainRegistryConfiguration
  * We cannot trust the input and should add the necessary validations.
@@ -142,13 +143,34 @@ export function getPipCustomRegistries() {
 }
 
 /**
+ * Gets the custom RubyGems registries from the config file
+ * @returns {string[]}
+ */
+export function getRubygemsCustomRegistries() {
+  const config = readConfigFile();
+
+  if (!config || !config.rubygems) {
+    return [];
+  }
+
+  const rubygemsConfig = /** @type {SafeChainRegistryConfiguration} */ (config.rubygems);
+  const customRegistries = rubygemsConfig.customRegistries;
+
+  if (!Array.isArray(customRegistries)) {
+    return [];
+  }
+
+  return customRegistries.filter((item) => typeof item === "string");
+}
+
+/**
  * Gets the minimum package age exclusions from the config file for the current ecosystem
  * @returns {string[]}
  */
 export function getMinimumPackageAgeExclusions() {
   const config = readConfigFile();
   const ecosystem = getEcoSystem();
-  const registryConfig = ecosystem === "py" ? config.pip : config.npm;
+  const registryConfig = ecosystem === "py" ? config.pip : ecosystem === "ruby" ? config.rubygems : config.npm;
 
   if (!config || !registryConfig) {
     return [];
@@ -232,6 +254,9 @@ function readConfigFile() {
       customRegistries: undefined,
     },
     pip: {
+      customRegistries: undefined,
+    },
+    rubygems: {
       customRegistries: undefined,
     },
   };

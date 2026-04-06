@@ -70,6 +70,18 @@ function pipx {
     Invoke-WrappedCommand "pipx" $args $MyInvocation.Line $MyInvocation.OffsetInLine
 }
 
+function bundle {
+    Invoke-WrappedCommand "bundle" $args $MyInvocation.Line $MyInvocation.OffsetInLine
+}
+
+function bundler {
+    Invoke-WrappedCommand "bundler" $args $MyInvocation.Line $MyInvocation.OffsetInLine
+}
+
+function gem {
+    Invoke-WrappedCommand "gem" $args $MyInvocation.Line $MyInvocation.OffsetInLine
+}
+
 function Write-SafeChainWarning {
     param([string]$Command)
     

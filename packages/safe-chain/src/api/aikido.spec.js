@@ -22,6 +22,7 @@ describe("aikido API", async () => {
       getEcoSystem: () => ecosystem,
       ECOSYSTEM_JS: "js",
       ECOSYSTEM_PY: "py",
+      ECOSYSTEM_RUBY: "ruby",
       getMalwareListBaseUrl: () => "https://malware-list.aikido.dev",
     },
   });
@@ -177,7 +178,7 @@ describe("aikido API", async () => {
     });
 
     it("should return an empty list without fetching for unsupported ecosystems", async () => {
-      ecosystem = "ruby";
+      ecosystem = "rust";
 
       const result = await fetchNewPackagesList();
 
@@ -187,7 +188,7 @@ describe("aikido API", async () => {
     });
 
     it("should return undefined version without fetching for unsupported ecosystems", async () => {
-      ecosystem = "ruby";
+      ecosystem = "rust";
 
       const result = await fetchNewPackagesListVersion();
 

@@ -23,6 +23,7 @@ mock.module("../../../config/settings.js", {
     LOGGING_VERBOSE: "verbose",
     ECOSYSTEM_JS: "js",
     ECOSYSTEM_PY: "py",
+    ECOSYSTEM_RUBY: "ruby",
     getLoggingLevel: () => "normal",
     getEcoSystem: () => "js",
     setEcoSystem: () => {},

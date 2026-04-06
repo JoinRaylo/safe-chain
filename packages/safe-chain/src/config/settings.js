@@ -29,18 +29,19 @@ export function getLoggingLevel() {
 
 export const ECOSYSTEM_JS = "js";
 export const ECOSYSTEM_PY = "py";
+export const ECOSYSTEM_RUBY = "ruby";
 
 // Default to JavaScript ecosystem
 const ecosystemSettings = {
   ecoSystem: ECOSYSTEM_JS,
 };
 
-/** @returns {string} - The current ecosystem setting (ECOSYSTEM_JS or ECOSYSTEM_PY) */
+/** @returns {string} - The current ecosystem setting (ECOSYSTEM_JS, ECOSYSTEM_PY, or ECOSYSTEM_RUBY) */
 export function getEcoSystem() {
   return ecosystemSettings.ecoSystem;
 }
 /**
- * @param {string} setting - The ecosystem to set (ECOSYSTEM_JS or ECOSYSTEM_PY)
+ * @param {string} setting - The ecosystem to set (ECOSYSTEM_JS, ECOSYSTEM_PY, or ECOSYSTEM_RUBY)
  */
 export function setEcoSystem(setting) {
   ecosystemSettings.ecoSystem = setting;
@@ -160,6 +161,24 @@ export function getPipCustomRegistries() {
     environmentVariables.getPipCustomRegistries()
   );
   const configRegistries = configFile.getPipCustomRegistries();
+
+  // Merge both sources and remove duplicates
+  const allRegistries = [...envRegistries, ...configRegistries];
+  const uniqueRegistries = [...new Set(allRegistries)];
+
+  // Normalize each registry (remove protocol if any)
+  return uniqueRegistries.map(normalizeRegistry);
+}
+
+/**
+ * Gets the custom RubyGems registries from both environment variable and config file (merged)
+ * @returns {string[]}
+ */
+export function getRubygemsCustomRegistries() {
+  const envRegistries = parseRegistriesFromEnv(
+    environmentVariables.getRubygemsCustomRegistries()
+  );
+  const configRegistries = configFile.getRubygemsCustomRegistries();
 
   // Merge both sources and remove duplicates
   const allRegistries = [...envRegistries, ...configRegistries];

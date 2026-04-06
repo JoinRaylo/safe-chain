@@ -11,6 +11,7 @@ describe("npmInterceptor minimum package age", async () => {
     namedExports: {
       ECOSYSTEM_JS: "js",
       ECOSYSTEM_PY: "py",
+      ECOSYSTEM_RUBY: "ruby",
       getMinimumPackageAgeHours: () => minimumPackageAgeSettings,
       skipMinimumPackageAge: () => skipMinimumPackageAgeSetting,
       getNpmCustomRegistries: () => [],

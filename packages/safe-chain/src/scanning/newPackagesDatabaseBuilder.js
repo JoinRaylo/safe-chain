@@ -3,6 +3,7 @@ import {
   getEcoSystem,
   ECOSYSTEM_JS,
   ECOSYSTEM_PY,
+  ECOSYSTEM_RUBY,
 } from "../config/settings.js";
 import { getEquivalentPackageNames } from "./packageNameVariants.js";
 
@@ -24,6 +25,10 @@ function getCurrentFeedSource() {
 
   if (ecosystem === ECOSYSTEM_PY) {
     return "pypi";
+  }
+
+  if (ecosystem === ECOSYSTEM_RUBY) {
+    return "rubygems";
   }
 
   return ecosystem;

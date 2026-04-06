@@ -6,6 +6,7 @@ describe("modifyPipInfo", async () => {
     namedExports: {
       getMinimumPackageAgeHours: () => 48,
       ECOSYSTEM_PY: "py",
+      ECOSYSTEM_RUBY: "ruby",
     },
   });
 

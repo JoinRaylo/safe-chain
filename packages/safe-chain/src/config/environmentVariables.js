@@ -27,6 +27,16 @@ export function getPipCustomRegistries() {
 }
 
 /**
+ * Gets the custom RubyGems registries from environment variable
+ * Expected format: comma-separated list of registry domains
+ * Example: "gems.company.com,registry.internal.net"
+ * @returns {string | undefined}
+ */
+export function getRubygemsCustomRegistries() {
+  return process.env.SAFE_CHAIN_RUBYGEMS_CUSTOM_REGISTRIES;
+}
+
+/**
  * Gets the logging level from environment variable
  * Valid values: "silent", "normal", "verbose"
  * @returns {string | undefined}

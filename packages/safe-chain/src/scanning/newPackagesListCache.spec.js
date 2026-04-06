@@ -23,6 +23,7 @@ mock.module("../config/settings.js", {
     getMalwareListBaseUrl: () => "https://malware-list.aikido.dev",
     ECOSYSTEM_JS: "js",
     ECOSYSTEM_PY: "py",
+    ECOSYSTEM_RUBY: "ruby",
   },
 });
 

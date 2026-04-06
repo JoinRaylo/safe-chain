@@ -2,7 +2,7 @@ import { spawnSync } from "child_process";
 import * as os from "os";
 import fs from "fs";
 import path from "path";
-import { ECOSYSTEM_JS, ECOSYSTEM_PY } from "../config/settings.js";
+import { ECOSYSTEM_JS, ECOSYSTEM_PY, ECOSYSTEM_RUBY } from "../config/settings.js";
 import { safeSpawn } from "../utils/safeSpawn.js";
 import { ui } from "../environment/userInteraction.js";
 
@@ -101,6 +101,24 @@ export const knownAikidoTools = [
     aikidoCommand: "aikido-pipx",
     ecoSystem: ECOSYSTEM_PY,
     internalPackageManagerName: "pipx",
+  },
+  {
+    tool: "bundle",
+    aikidoCommand: "aikido-bundle",
+    ecoSystem: ECOSYSTEM_RUBY,
+    internalPackageManagerName: "bundler",
+  },
+  {
+    tool: "bundler",
+    aikidoCommand: "aikido-bundle",
+    ecoSystem: ECOSYSTEM_RUBY,
+    internalPackageManagerName: "bundler",
+  },
+  {
+    tool: "gem",
+    aikidoCommand: "aikido-gem",
+    ecoSystem: ECOSYSTEM_RUBY,
+    internalPackageManagerName: "gem",
   },
   // When adding a new tool here, also update the documentation for the new tool in the README.md
 ];

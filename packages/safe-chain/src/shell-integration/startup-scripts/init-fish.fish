@@ -69,6 +69,18 @@ function pipx
     wrapSafeChainCommand "pipx" $argv
 end
 
+function bundle
+    wrapSafeChainCommand "bundle" $argv
+end
+
+function bundler
+    wrapSafeChainCommand "bundler" $argv
+end
+
+function gem
+    wrapSafeChainCommand "gem" $argv
+end
+
 function printSafeChainWarning
     set original_cmd $argv[1]
 

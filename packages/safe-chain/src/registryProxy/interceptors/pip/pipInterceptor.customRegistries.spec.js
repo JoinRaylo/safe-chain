@@ -9,6 +9,7 @@ describe("pipInterceptor custom registries", async () => {
   mock.module("../../../config/settings.js", {
     namedExports: {
       ECOSYSTEM_PY: "py",
+      ECOSYSTEM_RUBY: "ruby",
       getEcoSystem: () => "py",
       getLoggingLevel: () => "silent",
       getMinimumPackageAgeHours: () => 48,

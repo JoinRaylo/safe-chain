@@ -3,6 +3,7 @@ import {
   getEcoSystem,
   ECOSYSTEM_JS,
   ECOSYSTEM_PY,
+  ECOSYSTEM_RUBY,
   getMalwareListBaseUrl,
 } from "../config/settings.js";
 import { ui } from "../environment/userInteraction.js";
@@ -10,11 +11,13 @@ import { ui } from "../environment/userInteraction.js";
 const malwareDatabasePaths = {
   [ECOSYSTEM_JS]: "malware_predictions.json",
   [ECOSYSTEM_PY]: "malware_pypi.json",
+  [ECOSYSTEM_RUBY]: "malware_rubygems.json",
 };
 
 const newPackagesListPaths = {
   [ECOSYSTEM_JS]: "releases/npm.json",
   [ECOSYSTEM_PY]: "releases/pypi.json",
+  [ECOSYSTEM_RUBY]: "releases/rubygems.json",
 };
 
 const DEFAULT_FETCH_RETRY_ATTEMPTS = 4;

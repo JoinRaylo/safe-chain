@@ -1,10 +1,12 @@
 import {
   ECOSYSTEM_JS,
   ECOSYSTEM_PY,
+  ECOSYSTEM_RUBY,
   getEcoSystem,
 } from "../../config/settings.js";
 import { npmInterceptorForUrl } from "./npm/npmInterceptor.js";
 import { pipInterceptorForUrl } from "./pip/pipInterceptor.js";
+import { rubygemsInterceptorForUrl } from "./rubygems/rubygemsInterceptor.js";
 
 /**
  * @param {string} url
@@ -19,6 +21,10 @@ export function createInterceptorForUrl(url) {
 
   if (ecosystem === ECOSYSTEM_PY) {
     return pipInterceptorForUrl(url);
+  }
+
+  if (ecosystem === ECOSYSTEM_RUBY) {
+    return rubygemsInterceptorForUrl(url);
   }
 
   return undefined;
